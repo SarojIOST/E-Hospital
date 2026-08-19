@@ -14,6 +14,12 @@ class AppColors {
   static const Color secondary = Color(0xFF34A853);
   static const Color secondaryLight = Color(0xFFE6F4EA);
 
+  // Aliases for error and info
+  static const Color error = danger;
+  static const Color errorLight = dangerLight;
+  static const Color info = primary;
+  static const Color infoLight = primaryLight;
+
   // Emergency / Danger
   static const Color danger = Color(0xFFE53935);
   static const Color dangerLight = Color(0xFFFFEBEE);

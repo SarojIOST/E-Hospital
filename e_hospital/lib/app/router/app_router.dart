@@ -11,6 +11,14 @@ import 'package:e_hospital/features/auth/presentation/screens/patient_registrati
 import 'package:e_hospital/features/auth/presentation/screens/splash_screen.dart';
 import 'package:e_hospital/features/auth/presentation/screens/user_type_selection_screen.dart';
 import 'package:e_hospital/features/auth/presentation/screens/welcome_screen.dart';
+import 'package:e_hospital/features/patient/presentation/screens/patient_ambulance_screen.dart';
+import 'package:e_hospital/features/patient/presentation/screens/patient_appointments_screen.dart';
+import 'package:e_hospital/features/patient/presentation/screens/patient_chats_screen.dart';
+import 'package:e_hospital/features/patient/presentation/screens/patient_dashboard_screen.dart';
+import 'package:e_hospital/features/patient/presentation/screens/patient_doctor_list_screen.dart';
+import 'package:e_hospital/features/patient/presentation/screens/patient_doctor_type_screen.dart';
+import 'package:e_hospital/features/patient/presentation/screens/patient_menu_screen.dart';
+import 'package:e_hospital/features/patient/presentation/screens/patient_pharmacy_screen.dart';
 import 'package:e_hospital/shared/domain/enums/user_role.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -142,15 +150,42 @@ class AppRouter {
             );
           },
         ),
-        _p(RouteNames.patientDashboard, 'Patient Dashboard'),
-        _p(RouteNames.patientAmbulance, 'Ambulance Request'),
-        _p(RouteNames.patientDoctorType, 'Doctor Type'),
-        _p(RouteNames.patientDoctorList, 'Doctors'),
-        _p(RouteNames.patientChats, 'Chats'),
-        _p(RouteNames.patientAppointments, 'Appointments'),
-        _p(RouteNames.patientPharmacy, 'Pharmacy'),
+        GoRoute(
+          path: RouteNames.patientDashboard,
+          builder: (_, __) => const PatientDashboardScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.patientAmbulance,
+          builder: (_, __) => const PatientAmbulanceScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.patientDoctorType,
+          builder: (_, __) => const PatientDoctorTypeScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.patientDoctorList,
+          builder: (_, state) {
+            final extra = state.extra as Map<String, String>? ?? {};
+            return PatientDoctorListScreen(doctorType: extra['type']);
+          },
+        ),
+        GoRoute(
+          path: RouteNames.patientAppointments,
+          builder: (_, __) => const PatientAppointmentsScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.patientPharmacy,
+          builder: (_, __) => const PatientPharmacyScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.patientChats,
+          builder: (_, __) => const PatientChatsScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.patientMenu,
+          builder: (_, __) => const PatientMenuScreen(),
+        ),
         _p(RouteNames.patientNotifications, 'Notifications'),
-        _p(RouteNames.patientMenu, 'Menu'),
         _p(RouteNames.doctorDashboard, 'Doctor Dashboard'),
         _p(RouteNames.doctorVerificationPending, 'Verification Pending'),
         _p(RouteNames.doctorAppointments, 'Doctor Appointments'),
