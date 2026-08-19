@@ -14,6 +14,21 @@ class AppConstants {
   static const int chatMessagePageSize = 30;
 
   // ── Seed data identifiers (deterministic) ────────────────────────────────
+  static const String seedPatientUserId = 'seed-patient-001';
+  static const String seedPatientName = 'John Doe';
+  static const String seedPatientEmail = 'patient@ehospital.com';
+  static const String seedPatientPhone = '+911234567890';
+
+  static const String seedDoctorUserId = 'seed-doctor-001';
+  static const String seedDoctorName = 'Dr. Sarah Smith';
+  static const String seedDoctorEmail = 'doctor@ehospital.com';
+  static const String seedDoctorPhone = '+919876543210';
+
+  static const String seedDeliveryUserId = 'seed-delivery-001';
+  static const String seedDeliveryName = 'Alex Delivery';
+  static const String seedDeliveryEmail = 'delivery@ehospital.com';
+  static const String seedDeliveryPhone = '+918765432109';
+
   static const String seedPatient1Id = 'seed-patient-001';
   static const String seedPatient2Id = 'seed-patient-002';
   static const String seedPatient3Id = 'seed-patient-003';
@@ -29,6 +44,5 @@ class AppConstants {
   static const String demoPatientPhone = '+911234567890';
   static const String demoDoctorPhone = '+919876543210';
   static const String demoDeliveryPhone = '+918765432109';
-  static const String demoTestOtp =
-      '000000'; // Only active with ENABLE_TEST_OTP
+  static const String demoTestOtp = '000000';
 }
