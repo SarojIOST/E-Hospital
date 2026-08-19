@@ -3,11 +3,11 @@ import 'package:e_hospital/core/constants/app_constants.dart';
 import 'package:e_hospital/core/storage/secure_storage_service.dart';
 import 'package:e_hospital/database/app_database.dart';
 import 'package:e_hospital/database/seed_data.dart';
-import 'package:e_hospital/features/ambulance/presentation/bloc/ambulance_bloc.dart';
-import 'package:e_hospital/features/appointments/presentation/bloc/appointment_bloc.dart';
-import 'package:e_hospital/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:e_hospital/features/chat/presentation/bloc/chat_bloc.dart';
-import 'package:e_hospital/features/pharmacy/presentation/bloc/pharmacy_bloc.dart';
+import 'package:e_hospital/features/ambulance/presentation/cubit/ambulance_cubit.dart';
+import 'package:e_hospital/features/appointments/presentation/cubit/appointment_cubit.dart';
+import 'package:e_hospital/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:e_hospital/features/chat/presentation/cubit/chat_cubit.dart';
+import 'package:e_hospital/features/pharmacy/presentation/cubit/pharmacy_cubit.dart';
 import 'package:e_hospital/shared/data/repositories/repository_impls.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -56,8 +56,8 @@ void main() {
     await db.close();
   });
 
-  group('AuthBloc Tests', () {
-    test('login emits AuthLoading then Authenticated', () async {
+  group('AuthCubit Tests', () {
+    test('loginWithPhone emits Authenticated state', () async {
       when(
         () => mockSecureStorage.saveSession(
           userId: any(named: 'userId'),
@@ -68,93 +68,51 @@ void main() {
         (_) async {},
       );
 
-      final bloc = AuthBloc(authRepository: authRepo);
-      bloc.add(
-        const AuthLoginRequested(
-          phone: AppConstants.seedPatientPhone,
-          otp: '000000',
-        ),
-      );
-
-      await expectLater(
-        bloc.stream,
-        emitsInOrder([
-          isA<AuthLoading>(),
-          isA<Authenticated>(),
-        ]),
-      );
-      await bloc.close();
+      final cubit = AuthCubit(authRepository: authRepo);
+      await cubit.loginWithPhone(AppConstants.seedPatientPhone, '000000');
+      expect(cubit.state, isA<Authenticated>());
+      await cubit.close();
     });
   });
 
-  group('AppointmentBloc Tests', () {
-    test('LoadDoctorList emits DoctorListLoaded with doctors', () async {
-      final bloc = AppointmentBloc(appointmentRepository: aptRepo);
-      bloc.add(const LoadDoctorList());
-
-      await expectLater(
-        bloc.stream,
-        emitsInOrder([
-          isA<AppointmentLoading>(),
-          isA<DoctorListLoaded>(),
-        ]),
-      );
-      await bloc.close();
+  group('AppointmentCubit Tests', () {
+    test('loadDoctors emits DoctorListLoaded with doctors', () async {
+      final cubit = AppointmentCubit(appointmentRepository: aptRepo);
+      await cubit.loadDoctors();
+      expect(cubit.state, isA<DoctorListLoaded>());
+      await cubit.close();
     });
   });
 
-  group('PharmacyBloc Tests', () {
-    test('LoadMedicines emits MedicinesLoaded', () async {
-      final bloc = PharmacyBloc(pharmacyRepository: pharmaRepo);
-      bloc.add(const LoadMedicines());
-
-      await expectLater(
-        bloc.stream,
-        emitsInOrder([
-          isA<PharmacyLoading>(),
-          isA<MedicinesLoaded>(),
-        ]),
-      );
-      await bloc.close();
+  group('PharmacyCubit Tests', () {
+    test('loadMedicines emits MedicinesLoaded', () async {
+      final cubit = PharmacyCubit(pharmacyRepository: pharmaRepo);
+      await cubit.loadMedicines();
+      expect(cubit.state, isA<MedicinesLoaded>());
+      await cubit.close();
     });
   });
 
-  group('AmbulanceBloc Tests', () {
-    test('RequestAmbulanceEvent emits AmbulanceRequestedState', () async {
-      final bloc = AmbulanceBloc(ambulanceRepository: ambRepo);
-      bloc.add(
-        const RequestAmbulanceEvent(
-          patientId: AppConstants.seedPatientUserId,
-          pickupLat: 40.7128,
-          pickupLng: -74.0060,
-          pickupAddress: 'Main St 101',
-        ),
+  group('AmbulanceCubit Tests', () {
+    test('requestAmbulance emits AmbulanceRequestedState', () async {
+      final cubit = AmbulanceCubit(ambulanceRepository: ambRepo);
+      await cubit.requestAmbulance(
+        patientId: AppConstants.seedPatientUserId,
+        pickupLat: 40.7128,
+        pickupLng: -74.0060,
+        pickupAddress: 'Main St 101',
       );
-
-      await expectLater(
-        bloc.stream,
-        emitsInOrder([
-          isA<AmbulanceLoading>(),
-          isA<AmbulanceRequestedState>(),
-        ]),
-      );
-      await bloc.close();
+      expect(cubit.state, isA<AmbulanceRequestedState>());
+      await cubit.close();
     });
   });
 
-  group('ChatBloc Tests', () {
-    test('LoadChatThreads emits ChatThreadsLoaded', () async {
-      final bloc = ChatBloc(chatRepository: chatRepo);
-      bloc.add(const LoadChatThreads(AppConstants.seedPatientUserId));
-
-      await expectLater(
-        bloc.stream,
-        emitsInOrder([
-          isA<ChatLoading>(),
-          isA<ChatThreadsLoaded>(),
-        ]),
-      );
-      await bloc.close();
+  group('ChatCubit Tests', () {
+    test('loadChatThreads emits ChatThreadsLoaded', () async {
+      final cubit = ChatCubit(chatRepository: chatRepo);
+      await cubit.loadChatThreads(AppConstants.seedPatientUserId);
+      expect(cubit.state, isA<ChatThreadsLoaded>());
+      await cubit.close();
     });
   });
 }

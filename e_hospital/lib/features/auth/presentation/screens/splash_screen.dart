@@ -2,7 +2,7 @@
 import 'package:e_hospital/app/router/route_names.dart';
 import 'package:e_hospital/app/theme/app_colors.dart';
 import 'package:e_hospital/app/theme/app_text_styles.dart';
-import 'package:e_hospital/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:e_hospital/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -20,13 +20,13 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     Future.delayed(const Duration(seconds: 2), () {
       if (mounted) {
-        context.read<AuthBloc>().add(const AuthCheckRequested());
+        context.read<AuthCubit>().checkAuth();
       }
     });
   }
 
   @override
-  Widget build(BuildContext context) => BlocListener<AuthBloc, AuthState>(
+  Widget build(BuildContext context) => BlocListener<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is Unauthenticated) {
             context.go(RouteNames.welcome);

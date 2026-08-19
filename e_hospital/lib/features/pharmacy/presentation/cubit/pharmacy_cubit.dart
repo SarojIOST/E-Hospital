@@ -1,30 +1,7 @@
 import 'package:e_hospital/shared/domain/entities/entities.dart';
 import 'package:e_hospital/shared/domain/repositories/repositories.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-abstract class PharmacyEvent {
-  const PharmacyEvent();
-}
-
-class LoadMedicines extends PharmacyEvent {
-  const LoadMedicines();
-}
-
-class LoadPatientOrders extends PharmacyEvent {
-  const LoadPatientOrders(this.patientId);
-  final String patientId;
-}
-
-class PlaceOrderRequested extends PharmacyEvent {
-  const PlaceOrderRequested({
-    required this.patientId,
-    required this.deliveryAddress,
-    required this.items,
-  });
-  final String patientId;
-  final String deliveryAddress;
-  final List<({String medicineId, int quantity, double price})> items;
-}
+// ignore_for_file: prefer_const_constructors
 
 abstract class PharmacyState {
   const PharmacyState();
@@ -58,20 +35,13 @@ class PharmacyFailure extends PharmacyState {
   final String message;
 }
 
-class PharmacyBloc extends Bloc<PharmacyEvent, PharmacyState> {
-  PharmacyBloc({required this.pharmacyRepository})
-      : super(const PharmacyInitial()) {
-    on<LoadMedicines>(_onLoadMedicines);
-    on<LoadPatientOrders>(_onLoadOrders);
-    on<PlaceOrderRequested>(_onPlaceOrder);
-  }
+class PharmacyCubit extends Cubit<PharmacyState> {
+  PharmacyCubit({required this.pharmacyRepository})
+      : super(const PharmacyInitial());
 
   final PharmacyRepository pharmacyRepository;
 
-  Future<void> _onLoadMedicines(
-    LoadMedicines event,
-    Emitter<PharmacyState> emit,
-  ) async {
+  Future<void> loadMedicines() async {
     emit(const PharmacyLoading());
     try {
       final list = await pharmacyRepository.getAllMedicines();
@@ -81,30 +51,27 @@ class PharmacyBloc extends Bloc<PharmacyEvent, PharmacyState> {
     }
   }
 
-  Future<void> _onLoadOrders(
-    LoadPatientOrders event,
-    Emitter<PharmacyState> emit,
-  ) async {
+  Future<void> loadPatientOrders(String patientId) async {
     emit(const PharmacyLoading());
     try {
-      final list =
-          await pharmacyRepository.getOrdersForPatient(event.patientId);
+      final list = await pharmacyRepository.getOrdersForPatient(patientId);
       emit(OrdersLoaded(list));
     } on Exception catch (e) {
       emit(PharmacyFailure(e.toString()));
     }
   }
 
-  Future<void> _onPlaceOrder(
-    PlaceOrderRequested event,
-    Emitter<PharmacyState> emit,
-  ) async {
+  Future<void> placeOrder({
+    required String patientId,
+    required String deliveryAddress,
+    required List<({String medicineId, int quantity, double price})> items,
+  }) async {
     emit(const PharmacyLoading());
     try {
       final order = await pharmacyRepository.placeOrder(
-        patientId: event.patientId,
-        deliveryAddress: event.deliveryAddress,
-        items: event.items,
+        patientId: patientId,
+        deliveryAddress: deliveryAddress,
+        items: items,
       );
       emit(OrderPlacedState(order));
     } on Exception catch (e) {
