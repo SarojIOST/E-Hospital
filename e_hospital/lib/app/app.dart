@@ -1,11 +1,11 @@
 import 'package:e_hospital/app/router/app_router.dart';
 import 'package:e_hospital/app/theme/app_theme.dart';
 import 'package:e_hospital/core/di/injection_container.dart';
-import 'package:e_hospital/features/ambulance/presentation/bloc/ambulance_bloc.dart';
-import 'package:e_hospital/features/appointments/presentation/bloc/appointment_bloc.dart';
-import 'package:e_hospital/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:e_hospital/features/chat/presentation/bloc/chat_bloc.dart';
-import 'package:e_hospital/features/pharmacy/presentation/bloc/pharmacy_bloc.dart';
+import 'package:e_hospital/features/ambulance/presentation/cubit/ambulance_cubit.dart';
+import 'package:e_hospital/features/appointments/presentation/cubit/appointment_cubit.dart';
+import 'package:e_hospital/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:e_hospital/features/chat/presentation/cubit/chat_cubit.dart';
+import 'package:e_hospital/features/pharmacy/presentation/cubit/pharmacy_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -38,11 +38,11 @@ class _EHospitalAppState extends State<EHospitalApp> {
   @override
   Widget build(BuildContext context) => MultiBlocProvider(
         providers: [
-          BlocProvider<AuthBloc>(create: (_) => sl<AuthBloc>()),
-          BlocProvider<AppointmentBloc>(create: (_) => sl<AppointmentBloc>()),
-          BlocProvider<PharmacyBloc>(create: (_) => sl<PharmacyBloc>()),
-          BlocProvider<AmbulanceBloc>(create: (_) => sl<AmbulanceBloc>()),
-          BlocProvider<ChatBloc>(create: (_) => sl<ChatBloc>()),
+          BlocProvider<AuthCubit>(create: (_) => sl<AuthCubit>()),
+          BlocProvider<AppointmentCubit>(create: (_) => sl<AppointmentCubit>()),
+          BlocProvider<PharmacyCubit>(create: (_) => sl<PharmacyCubit>()),
+          BlocProvider<AmbulanceCubit>(create: (_) => sl<AmbulanceCubit>()),
+          BlocProvider<ChatCubit>(create: (_) => sl<ChatCubit>()),
         ],
         child: MaterialApp.router(
           title: 'E-Hospital',

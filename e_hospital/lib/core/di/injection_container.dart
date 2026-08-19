@@ -2,11 +2,11 @@ import 'package:e_hospital/core/storage/secure_storage_service.dart';
 import 'package:e_hospital/database/app_database.dart';
 import 'package:e_hospital/database/daos/user_dao.dart';
 import 'package:e_hospital/database/seed_data.dart';
-import 'package:e_hospital/features/ambulance/presentation/bloc/ambulance_bloc.dart';
-import 'package:e_hospital/features/appointments/presentation/bloc/appointment_bloc.dart';
-import 'package:e_hospital/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:e_hospital/features/chat/presentation/bloc/chat_bloc.dart';
-import 'package:e_hospital/features/pharmacy/presentation/bloc/pharmacy_bloc.dart';
+import 'package:e_hospital/features/ambulance/presentation/cubit/ambulance_cubit.dart';
+import 'package:e_hospital/features/appointments/presentation/cubit/appointment_cubit.dart';
+import 'package:e_hospital/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:e_hospital/features/chat/presentation/cubit/chat_cubit.dart';
+import 'package:e_hospital/features/pharmacy/presentation/cubit/pharmacy_cubit.dart';
 import 'package:e_hospital/shared/data/repositories/repository_impls.dart';
 import 'package:e_hospital/shared/domain/repositories/repositories.dart';
 import 'package:get_it/get_it.dart';
@@ -100,13 +100,13 @@ Future<void> initDependencyInjection() async {
     );
   }
 
-  // 5. BLoCs
-  if (!sl.isRegistered<AuthBloc>()) {
-    sl.registerFactory(() => AuthBloc(authRepository: sl()));
-    sl.registerFactory(() => AppointmentBloc(appointmentRepository: sl()));
-    sl.registerFactory(() => PharmacyBloc(pharmacyRepository: sl()));
-    sl.registerFactory(() => AmbulanceBloc(ambulanceRepository: sl()));
-    sl.registerFactory(() => ChatBloc(chatRepository: sl()));
+  // 5. Cubits
+  if (!sl.isRegistered<AuthCubit>()) {
+    sl.registerFactory(() => AuthCubit(authRepository: sl()));
+    sl.registerFactory(() => AppointmentCubit(appointmentRepository: sl()));
+    sl.registerFactory(() => PharmacyCubit(pharmacyRepository: sl()));
+    sl.registerFactory(() => AmbulanceCubit(ambulanceRepository: sl()));
+    sl.registerFactory(() => ChatCubit(chatRepository: sl()));
   }
 
   // 6. Database Seeder

@@ -3,7 +3,7 @@ import 'package:e_hospital/app/router/route_names.dart';
 import 'package:e_hospital/app/theme/app_colors.dart';
 import 'package:e_hospital/app/theme/app_text_styles.dart';
 import 'package:e_hospital/core/constants/app_constants.dart';
-import 'package:e_hospital/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:e_hospital/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -30,16 +30,11 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
   }
 
   void _verifyOtp() {
-    context.read<AuthBloc>().add(
-          AuthLoginRequested(
-            phone: widget.phone,
-            otp: _pinController.text,
-          ),
-        );
+    context.read<AuthCubit>().loginWithPhone(widget.phone, _pinController.text);
   }
 
   @override
-  Widget build(BuildContext context) => BlocListener<AuthBloc, AuthState>(
+  Widget build(BuildContext context) => BlocListener<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is Authenticated) {
             final role = state.user.role.name;
@@ -90,7 +85,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     ),
                   ),
                   const SizedBox(height: 32),
-                  BlocBuilder<AuthBloc, AuthState>(
+                  BlocBuilder<AuthCubit, AuthState>(
                     builder: (context, state) {
                       if (state is AuthLoading) {
                         return const Center(child: CircularProgressIndicator());

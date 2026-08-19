@@ -1,6 +1,6 @@
 // ignore_for_file: prefer_const_constructors, require_trailing_commas
 import 'package:e_hospital/app/router/route_names.dart';
-import 'package:e_hospital/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:e_hospital/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -38,22 +38,19 @@ class _DoctorRegistrationScreenState extends State<DoctorRegistrationScreen> {
 
   void _register() {
     if (_nameController.text.isEmpty || _phoneController.text.isEmpty) return;
-    context.read<AuthBloc>().add(
-          AuthDoctorRegisterRequested(
-            fullName: _nameController.text,
-            email: _emailController.text,
-            phone: _phoneController.text,
-            doctorType: _specController.text,
-            qualification: _qualController.text,
-            experienceYears: int.tryParse(_expController.text) ?? 5,
-            hospitalName: _hospController.text,
-            consultationFee: double.tryParse(_feeController.text) ?? 50.0,
-          ),
-        );
+    context.read<AuthCubit>().registerDoctor(
+        fullName: _nameController.text,
+        email: _emailController.text,
+        phone: _phoneController.text,
+        doctorType: _specController.text,
+        qualification: _qualController.text,
+        experienceYears: int.tryParse(_expController.text) ?? 5,
+        hospitalName: _hospController.text,
+        consultationFee: double.tryParse(_feeController.text) ?? 50.0);
   }
 
   @override
-  Widget build(BuildContext context) => BlocListener<AuthBloc, AuthState>(
+  Widget build(BuildContext context) => BlocListener<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is Authenticated) {
             context.go(RouteNames.doctorDashboard);

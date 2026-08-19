@@ -1,6 +1,6 @@
 // ignore_for_file: prefer_const_constructors, require_trailing_commas
 import 'package:e_hospital/app/router/route_names.dart';
-import 'package:e_hospital/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:e_hospital/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -35,20 +35,17 @@ class _DeliveryRegistrationScreenState
 
   void _register() {
     if (_nameController.text.isEmpty || _phoneController.text.isEmpty) return;
-    context.read<AuthBloc>().add(
-          AuthDeliveryRegisterRequested(
-            fullName: _nameController.text,
-            email: _emailController.text,
-            phone: _phoneController.text,
-            vehicleType: _vehTypeController.text,
-            vehicleNumber: _vehNumController.text,
-            licenseNumber: _licController.text,
-          ),
-        );
+    context.read<AuthCubit>().registerDeliveryPartner(
+        fullName: _nameController.text,
+        email: _emailController.text,
+        phone: _phoneController.text,
+        vehicleType: _vehTypeController.text,
+        vehicleNumber: _vehNumController.text,
+        licenseNumber: _licController.text);
   }
 
   @override
-  Widget build(BuildContext context) => BlocListener<AuthBloc, AuthState>(
+  Widget build(BuildContext context) => BlocListener<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is Authenticated) {
             context.go(RouteNames.deliveryDashboard);
