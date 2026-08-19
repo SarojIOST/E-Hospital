@@ -50,5 +50,17 @@ Every completed task must state:
 6. Remaining issues
 
 ## State Management & Architecture Rules
-- Use Flutter Cubit for state management. Every Cubit MUST be split into TWO separate files:  (Cubit logic) and  (State classes).
-- Design / UI Agent Rule: Always create reusable common components/widgets in  for UI elements that are reused across multiple screens (e.g. , , , , , , , ).
+<!-- Note: Every Cubit must strictly maintain logic and state separation across two files -->
+- Use Flutter Cubit for state management. Every Cubit MUST be split into TWO separate files: `<feature>_cubit.dart` (Cubit logic) and `<feature>_state.dart` (State classes).
+
+<!-- Note: Common widgets must be placed in lib/shared/presentation/widgets/ for reuse -->
+- Design / UI Agent Rule: Always create reusable common components/widgets in `lib/shared/presentation/widgets/` for UI elements that are reused across multiple screens (e.g., buttons, text fields, cards, app bars, avatars, badges, loading indicators, empty states).
+
+<!-- Note: Figma design link MUST be inspected screen-by-screen for every screen before building UI -->
+- Figma Screen-by-Screen Design & UI Review Rule: Figma / UI Agent and feature agents MUST inspect and strictly follow the provided Figma design link/URL for EACH AND EVERY INDIVIDUAL SCREEN before writing UI code. Replicate exact screen layouts, dimensions, typography, spacing, colors, corner radius, borders, shadows, icons, visual assets, and interactive component states (default, pressed, focused, disabled, loading, empty, error) for every screen.
+
+<!-- Note: AppStrings MUST organize static string constants screen-by-screen under explicit screen section mark comments -->
+- Screen-Wise String Centralization Rule: All user-facing text strings MUST be set in a centralized strings file (`AppStrings`) and organized ON A SCREEN-BY-SCREEN BASIS with explicit screen title mark comments (e.g. `// ── Welcome Screen ──`, `// ── Patient Dashboard Screen ──`, `// ── Doctor Dashboard Screen ──`, `// ── Subscription Screen ──`). Hardcoding text strings directly in screen or widget files is strictly prohibited.
+
+<!-- Note: All icons, images, and vectors exported from Figma must be consumed via AppAssets -->
+- Figma Asset Export Rule: Export all visual assets (icons, images, vectors, logos) directly from Figma into `assets/images/`, `assets/icons/`, or `assets/vectors/` and consume them using centralized asset path constants (`AppAssets` / `AppIcons` / `AppImages`).
