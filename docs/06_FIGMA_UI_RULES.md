@@ -80,4 +80,20 @@ Subscription screen includes:
 Do not replace the approved visual design with a generic subscription screen.
 
 ## Common Reusable Components Standard
-The UI/Design agent must create common reusable components in  for widgets used across screens (e.g. , , , , , , , ).
+<!-- Note: Extract reusable common components across screens into lib/shared/presentation/widgets/ -->
+The UI/Design agent must create common reusable components in `lib/shared/presentation/widgets/` for widgets used across screens (e.g., buttons, text fields, cards, app bars, avatars, badges, loading indicators, empty states).
+
+## Figma Screen-by-Screen Design Review & Link Rule
+<!-- Note: Check and inspect the shared Figma design URL link for each individual screen before writing code -->
+- The Figma / UI agent and feature agents MUST inspect and review the shared Figma design URL link for EACH AND EVERY INDIVIDUAL SCREEN before implementing any UI screen or feature.
+- All screens must mirror the shared Figma design 1-to-1 in layout, typography, dimensions, spacing, colors, icons, images, and interactive component states.
+
+## Screen-Wise Centralized String Management (AppStrings)
+<!-- Note: Strings must be flat static constants in AppStrings grouped under explicit screen section mark comments -->
+- All text strings rendered in screens, dialogs, bottom sheets, buttons, and widgets MUST be defined in `lib/app/constants/app_strings.dart` and organized ON A SCREEN-BY-SCREEN BASIS with explicit screen title mark comments (e.g. `// ── Welcome Screen ──`, `// ── Patient Dashboard Screen ──`, `// ── Doctor Dashboard Screen ──`).
+- Never hardcode string literals inside Flutter screen or component files.
+
+## Figma Asset Export Standard (AppAssets)
+<!-- Note: Export icons, images, and vectors from Figma into assets/ and reference via AppAssets -->
+- Icons, illustrations, logos, and vector assets MUST be exported directly from Figma and saved into `assets/images/`, `assets/icons/`, or `assets/vectors/`.
+- Assets must be accessed via centralized asset constants (`AppAssets`, `AppIcons`, `AppImages`) rather than magic string paths.

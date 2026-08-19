@@ -17,7 +17,10 @@ A feature is DONE only when:
 - [ ] role restrictions implemented
 
 ## UI
-- [ ] Figma matched
+- [ ] Figma shared URL link reviewed and matched 1-to-1 for each and every screen <!-- Note: Check each screen against Figma before build -->
+- [ ] All assets exported from Figma and registered in `AppAssets` <!-- Note: Export icons/images to assets/ -->
+- [ ] All UI strings defined in `AppStrings` organized under screen-title section header mark comments (no hardcoded string literals) <!-- Note: Group AppStrings by screen section comments -->
+- [ ] Reusable UI components extracted in `lib/shared/presentation/widgets/`
 - [ ] loading
 - [ ] empty
 - [ ] error

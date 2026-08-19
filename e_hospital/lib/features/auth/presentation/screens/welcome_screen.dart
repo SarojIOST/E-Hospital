@@ -1,4 +1,5 @@
 // ignore_for_file: prefer_const_constructors, require_trailing_commas
+import 'package:e_hospital/app/constants/app_strings.dart';
 import 'package:e_hospital/app/router/route_names.dart';
 import 'package:e_hospital/app/theme/app_colors.dart';
 import 'package:e_hospital/app/theme/app_text_styles.dart';
@@ -34,21 +35,20 @@ class WelcomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 32),
                 Text(
-                  'All-in-One Healthcare App',
+                  AppStrings.welcomeTitle,
                   style: AppTextStyles.displayMedium,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Connect with verified doctors, order medicines, '
-                  'book diagnostic lab tests & emergency ambulances.',
+                  AppStrings.welcomeSubtitle,
                   style: AppTextStyles.bodyMedium,
                   textAlign: TextAlign.center,
                 ),
                 const Spacer(),
                 ElevatedButton(
                   onPressed: () => context.push(RouteNames.userTypeSelection),
-                  child: const Text('Get Started'),
+                  child: const Text(AppStrings.getStarted),
                 ),
                 const SizedBox(height: 16),
               ],

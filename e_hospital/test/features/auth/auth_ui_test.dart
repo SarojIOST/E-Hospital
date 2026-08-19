@@ -1,4 +1,5 @@
 import 'package:drift/native.dart';
+import 'package:e_hospital/app/constants/app_strings.dart';
 import 'package:e_hospital/core/di/injection_container.dart';
 import 'package:e_hospital/database/app_database.dart';
 import 'package:e_hospital/features/auth/presentation/screens/user_type_selection_screen.dart';
@@ -23,8 +24,8 @@ void main() {
         ),
       );
 
-      expect(find.text('All-in-One Healthcare App'), findsOneWidget);
-      expect(find.text('Get Started'), findsOneWidget);
+      expect(find.text(AppStrings.welcomeTitle), findsOneWidget);
+      expect(find.text(AppStrings.getStarted), findsOneWidget);
     });
 
     testWidgets('UserTypeSelectionScreen displays role cards', (tester) async {

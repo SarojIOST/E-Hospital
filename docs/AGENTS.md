@@ -92,8 +92,19 @@ must be isolated and must not accidentally be enabled in production.
 
 ## State Management & Reusable Components Rules
 
+<!-- Note: Every feature Cubit must be split into logic and state files -->
 1. **Cubit File Structure**: Every Cubit MUST be created using two separate files:
-   -  (Cubit implementation)
-   -  (State class definitions)
+   - `<feature>_cubit.dart` (Cubit implementation)
+   - `<feature>_state.dart` (State class definitions)
 
-2. **Design Agent Reusable Widgets Rule**: Always create reusable common components/widgets in  for elements shared or reused across multiple widgets/screens (e.g., , , , , , , , ).
+<!-- Note: Reusable UI elements must be extracted in lib/shared/presentation/widgets/ -->
+2. **Design Agent Reusable Widgets Rule**: Always create reusable common components/widgets in `lib/shared/presentation/widgets/` for elements shared or reused across multiple widgets/screens (e.g., buttons, text fields, cards, app bars, avatars, badges, loading indicators, empty states).
+
+<!-- Note: Every single screen must be inspected against the Figma design link/URL before implementation -->
+3. **Screen-by-Screen Figma Design Link Review**: Figma / UI Agent and feature agents MUST inspect and follow the provided Figma design link/URL for EACH AND EVERY INDIVIDUAL SCREEN to mirror all screen layouts, dimensions, colors, typography, spacing, assets, and UI states 1-to-1.
+
+<!-- Note: AppStrings MUST organize static string constants under clear screen title header comments -->
+4. **Screen-Wise Common String Centralization**: All UI text strings MUST be placed in `AppStrings` (`lib/app/constants/app_strings.dart`) and organized ON A SCREEN-BY-SCREEN BASIS with explicit screen title mark comments (e.g. `// ── Welcome Screen ──`, `// ── Patient Dashboard Screen ──`). Hardcoded string literals in screen/widget files are strictly prohibited.
+
+<!-- Note: Visual assets must be exported from Figma and referenced via AppAssets -->
+5. **Export Figma Assets**: Export visual assets (icons, illustrations, vectors, images) from Figma into asset directories (`assets/images/`, `assets/icons/`, `assets/vectors/`) and reference them using centralized asset path constants (`AppAssets` / `AppIcons` / `AppImages`).
