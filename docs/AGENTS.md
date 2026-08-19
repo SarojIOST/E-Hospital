@@ -89,3 +89,11 @@ Development-only:
 - seeded demo data
 
 must be isolated and must not accidentally be enabled in production.
+
+## State Management & Reusable Components Rules
+
+1. **Cubit File Structure**: Every Cubit MUST be created using two separate files:
+   -  (Cubit implementation)
+   -  (State class definitions)
+
+2. **Design Agent Reusable Widgets Rule**: Always create reusable common components/widgets in  for elements shared or reused across multiple widgets/screens (e.g., , , , , , , , ).

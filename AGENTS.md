@@ -48,3 +48,7 @@ Every completed task must state:
 4. Analyzer/lint result
 5. Review result
 6. Remaining issues
+
+## State Management & Architecture Rules
+- Use Flutter Cubit for state management. Every Cubit MUST be split into TWO separate files:  (Cubit logic) and  (State classes).
+- Design / UI Agent Rule: Always create reusable common components/widgets in  for UI elements that are reused across multiple screens (e.g. , , , , , , , ).

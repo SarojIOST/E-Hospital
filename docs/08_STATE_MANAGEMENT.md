@@ -43,3 +43,8 @@ Use the project-approved state management solution consistently.
 - Do not store sensitive data unnecessarily.
 - Cancel/ignore stale requests when required.
 - Make state transitions explicit for realtime flows.
+
+## Two-File Cubit Standard
+Every Cubit in this codebase must be split into two separate files:
+1.  - Contains the Cubit class implementation.
+2.  - Contains the abstract State class and state subclasses.
