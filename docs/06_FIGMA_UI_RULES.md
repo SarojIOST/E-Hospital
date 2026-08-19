@@ -78,3 +78,6 @@ Subscription screen includes:
 - Skip for now
 
 Do not replace the approved visual design with a generic subscription screen.
+
+## Common Reusable Components Standard
+The UI/Design agent must create common reusable components in  for widgets used across screens (e.g. , , , , , , , ).

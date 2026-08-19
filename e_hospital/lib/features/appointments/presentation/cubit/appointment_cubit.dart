@@ -1,39 +1,7 @@
-import 'package:e_hospital/shared/domain/entities/entities.dart';
+import 'package:e_hospital/features/appointments/presentation/cubit/appointment_state.dart';
 import 'package:e_hospital/shared/domain/repositories/repositories.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 // ignore_for_file: prefer_const_constructors
-
-abstract class AppointmentState {
-  const AppointmentState();
-}
-
-class AppointmentInitial extends AppointmentState {
-  const AppointmentInitial();
-}
-
-class AppointmentLoading extends AppointmentState {
-  const AppointmentLoading();
-}
-
-class DoctorListLoaded extends AppointmentState {
-  const DoctorListLoaded(this.doctors);
-  final List<DoctorProfileEntity> doctors;
-}
-
-class AppointmentsLoaded extends AppointmentState {
-  const AppointmentsLoaded(this.appointments);
-  final List<AppointmentEntity> appointments;
-}
-
-class AppointmentBookedState extends AppointmentState {
-  const AppointmentBookedState(this.appointment);
-  final AppointmentEntity appointment;
-}
-
-class AppointmentFailure extends AppointmentState {
-  const AppointmentFailure(this.message);
-  final String message;
-}
 
 class AppointmentCubit extends Cubit<AppointmentState> {
   AppointmentCubit({required this.appointmentRepository})

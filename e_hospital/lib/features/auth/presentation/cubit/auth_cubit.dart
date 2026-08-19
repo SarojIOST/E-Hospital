@@ -1,33 +1,7 @@
-import 'package:e_hospital/shared/domain/entities/entities.dart';
+import 'package:e_hospital/features/auth/presentation/cubit/auth_state.dart';
 import 'package:e_hospital/shared/domain/repositories/repositories.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 // ignore_for_file: prefer_const_constructors
-
-abstract class AuthState {
-  const AuthState();
-}
-
-class AuthInitial extends AuthState {
-  const AuthInitial();
-}
-
-class AuthLoading extends AuthState {
-  const AuthLoading();
-}
-
-class Authenticated extends AuthState {
-  const Authenticated(this.user);
-  final UserEntity user;
-}
-
-class Unauthenticated extends AuthState {
-  const Unauthenticated();
-}
-
-class AuthFailure extends AuthState {
-  const AuthFailure(this.message);
-  final String message;
-}
 
 class AuthCubit extends Cubit<AuthState> {
   AuthCubit({required this.authRepository}) : super(const AuthInitial());

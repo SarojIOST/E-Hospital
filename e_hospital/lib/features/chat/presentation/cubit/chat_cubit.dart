@@ -1,34 +1,7 @@
-import 'package:e_hospital/shared/domain/entities/entities.dart';
+import 'package:e_hospital/features/chat/presentation/cubit/chat_state.dart';
 import 'package:e_hospital/shared/domain/repositories/repositories.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 // ignore_for_file: prefer_const_constructors
-
-abstract class ChatState {
-  const ChatState();
-}
-
-class ChatInitial extends ChatState {
-  const ChatInitial();
-}
-
-class ChatLoading extends ChatState {
-  const ChatLoading();
-}
-
-class ChatThreadsLoaded extends ChatState {
-  const ChatThreadsLoaded(this.threads);
-  final List<ChatThreadEntity> threads;
-}
-
-class ChatMessagesLoaded extends ChatState {
-  const ChatMessagesLoaded(this.messages);
-  final List<ChatMessageEntity> messages;
-}
-
-class ChatFailure extends ChatState {
-  const ChatFailure(this.message);
-  final String message;
-}
 
 class ChatCubit extends Cubit<ChatState> {
   ChatCubit({required this.chatRepository}) : super(const ChatInitial());
