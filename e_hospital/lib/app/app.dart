@@ -1,6 +1,13 @@
 import 'package:e_hospital/app/router/app_router.dart';
 import 'package:e_hospital/app/theme/app_theme.dart';
+import 'package:e_hospital/core/di/injection_container.dart';
+import 'package:e_hospital/features/ambulance/presentation/bloc/ambulance_bloc.dart';
+import 'package:e_hospital/features/appointments/presentation/bloc/appointment_bloc.dart';
+import 'package:e_hospital/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:e_hospital/features/chat/presentation/bloc/chat_bloc.dart';
+import 'package:e_hospital/features/pharmacy/presentation/bloc/pharmacy_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class EHospitalApp extends StatefulWidget {
   const EHospitalApp({super.key});
@@ -29,10 +36,19 @@ class _EHospitalAppState extends State<EHospitalApp> {
   }
 
   @override
-  Widget build(BuildContext context) => MaterialApp.router(
-        title: 'E-Hospital',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light,
-        routerConfig: _appRouter.router,
+  Widget build(BuildContext context) => MultiBlocProvider(
+        providers: [
+          BlocProvider<AuthBloc>(create: (_) => sl<AuthBloc>()),
+          BlocProvider<AppointmentBloc>(create: (_) => sl<AppointmentBloc>()),
+          BlocProvider<PharmacyBloc>(create: (_) => sl<PharmacyBloc>()),
+          BlocProvider<AmbulanceBloc>(create: (_) => sl<AmbulanceBloc>()),
+          BlocProvider<ChatBloc>(create: (_) => sl<ChatBloc>()),
+        ],
+        child: MaterialApp.router(
+          title: 'E-Hospital',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          routerConfig: _appRouter.router,
+        ),
       );
 }

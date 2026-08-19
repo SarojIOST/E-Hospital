@@ -1,6 +1,16 @@
 import 'package:e_hospital/app/config/app_config.dart';
 import 'package:e_hospital/app/router/route_names.dart';
 import 'package:e_hospital/core/logging/app_logger.dart';
+import 'package:e_hospital/features/auth/presentation/screens/delivery_login_screen.dart';
+import 'package:e_hospital/features/auth/presentation/screens/delivery_registration_screen.dart';
+import 'package:e_hospital/features/auth/presentation/screens/doctor_login_screen.dart';
+import 'package:e_hospital/features/auth/presentation/screens/doctor_registration_screen.dart';
+import 'package:e_hospital/features/auth/presentation/screens/otp_verification_screen.dart';
+import 'package:e_hospital/features/auth/presentation/screens/patient_login_screen.dart';
+import 'package:e_hospital/features/auth/presentation/screens/patient_registration_screen.dart';
+import 'package:e_hospital/features/auth/presentation/screens/splash_screen.dart';
+import 'package:e_hospital/features/auth/presentation/screens/user_type_selection_screen.dart';
+import 'package:e_hospital/features/auth/presentation/screens/welcome_screen.dart';
 import 'package:e_hospital/shared/domain/enums/user_role.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -24,6 +34,7 @@ class EhPlaceholderPage extends StatelessWidget {
 class AppRouter {
   AppRouter({required this.sessionNotifier});
   final ValueNotifier<AppSessionState> sessionNotifier;
+
   late final GoRouter router = GoRouter(
     initialLocation: RouteNames.splash,
     refreshListenable: sessionNotifier,
@@ -31,6 +42,7 @@ class AppRouter {
     redirect: _guard,
     routes: _buildRoutes(),
   );
+
   String? _guard(BuildContext context, GoRouterState state) {
     final session = sessionNotifier.value;
     final location = state.matchedLocation;
@@ -62,12 +74,14 @@ class AppRouter {
       loc == RouteNames.patientRegistration ||
       loc == RouteNames.doctorRegistration ||
       loc == RouteNames.deliveryRegistration;
+
   static String _dashboardForRole(UserRole? role) => switch (role) {
         UserRole.patient => RouteNames.patientDashboard,
         UserRole.doctor => RouteNames.doctorDashboard,
         UserRole.deliveryPartner => RouteNames.deliveryDashboard,
         null => RouteNames.welcome,
       };
+
   static bool _isRouteAllowedForRole(String loc, UserRole? role) {
     if (role == null) return false;
     if (loc.startsWith('/patient') && role != UserRole.patient) return false;
@@ -80,17 +94,54 @@ class AppRouter {
 
   GoRoute _p(String path, String title) =>
       GoRoute(path: path, builder: (_, __) => EhPlaceholderPage(title: title));
+
   List<RouteBase> _buildRoutes() => [
-        _p(RouteNames.splash, 'Splash'),
-        _p(RouteNames.welcome, 'Welcome'),
-        _p(RouteNames.userTypeSelection, 'Select Role'),
-        _p(RouteNames.patientLogin, 'Patient Login'),
-        _p(RouteNames.patientRegistration, 'Patient Registration'),
-        _p(RouteNames.doctorLogin, 'Doctor Login'),
-        _p(RouteNames.doctorRegistration, 'Doctor Registration'),
-        _p(RouteNames.deliveryLogin, 'Delivery Login'),
-        _p(RouteNames.deliveryRegistration, 'Delivery Registration'),
-        _p(RouteNames.otpVerification, 'OTP Verification'),
+        GoRoute(
+          path: RouteNames.splash,
+          builder: (_, __) => const SplashScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.welcome,
+          builder: (_, __) => const WelcomeScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.userTypeSelection,
+          builder: (_, __) => const UserTypeSelectionScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.patientLogin,
+          builder: (_, __) => const PatientLoginScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.patientRegistration,
+          builder: (_, __) => const PatientRegistrationScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.doctorLogin,
+          builder: (_, __) => const DoctorLoginScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.doctorRegistration,
+          builder: (_, __) => const DoctorRegistrationScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.deliveryLogin,
+          builder: (_, __) => const DeliveryLoginScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.deliveryRegistration,
+          builder: (_, __) => const DeliveryRegistrationScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.otpVerification,
+          builder: (_, state) {
+            final extra = state.extra as Map<String, String>? ?? {};
+            return OtpVerificationScreen(
+              phone: extra['phone'] ?? '+911234567890',
+              role: extra['role'] ?? 'patient',
+            );
+          },
+        ),
         _p(RouteNames.patientDashboard, 'Patient Dashboard'),
         _p(RouteNames.patientAmbulance, 'Ambulance Request'),
         _p(RouteNames.patientDoctorType, 'Doctor Type'),
